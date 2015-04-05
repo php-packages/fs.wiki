@@ -53,3 +53,36 @@ path('foo')->asDir()->all(function(SplFileInfo $item) {
 }, true); # => [....]
 ```
 
+### `array files(bool $fullPath = false)`
+
+```php
+path('foo')->asDir()->files(); # => [...]
+```
+
+### `array dirs(bool $fullPath = false)`
+
+```php
+path('foo')->asDir()->dirs(true); # => [..]
+```
+
+### `bool remove(bool $force = false)`
+
+```php
+path('foo')->asDir()->remove(); # => true, that was an empty directory
+path('bar')->asDir()->remove(); # => false, some items are present
+path('bar')->asDir()->remove(true); # => true, all items were removed beforehand
+```
+
+### `bool copyTo(string|Path $path)`
+
+Method *copyFrom* is also available.
+
+```php
+path('foo')->asDir()->copyTo(path('bar')); # => true|false
+```
+
+### `bool moveTo(string|Path $path)`
+
+```php
+path('foo')->asDir()->moveTo('bar'); # => true|false
+```
